@@ -94,3 +94,8 @@ input,select,textarea{border-color:#718796}
 @media(max-width:1120px){.navlinks{justify-content:flex-start;flex:auto}}
 @media(max-width:680px){.pathgrid{grid-template-columns:1fr}.path-detail{padding:22px}.table-scroll th,.table-scroll td{padding:10px}.guide-jumps{gap:10px 16px}}
 @media print{.table-scroll{overflow:visible}.table-scroll table{min-width:0}.table-scroll td,.table-scroll th{font-size:10pt;padding:6px}.learning-outcomes,.case-label{break-inside:avoid}.path-detail{break-inside:auto;scroll-margin:0}.pathgrid{display:block}.pathcard{break-inside:avoid;margin-block:14px}}
+
+/* Persian homepage poster: preserve its full 2:3 composition under the existing CSP. */
+.herofigure.herofigure-poster{width:100%;max-width:440px;min-width:0;height:auto;min-height:0;max-height:none;aspect-ratio:auto;justify-self:center;align-self:center;margin-inline:auto}
+.herofigure.herofigure-poster .herophoto{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
+.herofigure.herofigure-poster img{display:block;position:static;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:2/3;object-fit:contain;object-position:center;border-radius:16px}

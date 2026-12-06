@@ -3,10 +3,9 @@ import path from 'node:path';
 
 // Canonical URLs always describe production, including during a preview build.
 // VERCEL_URL is a deployment URL and must never become the SEO origin.
-const sourceOrigin = 'https://dr17.vercel.app';
-const candidate = process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  sourceOrigin;
+const sourceOrigin = 'https://www.dr-didgar.ir';
+const legacyOrigins = /https:\/\/(?:dr17\.vercel\.app|didgar-research-site1\.vercel\.app|www\.dr-didgar\.ir)(?=[:/#?\s"'<>]|$)/g;
+const candidate = process.env.SITE_URL || sourceOrigin;
 let parsed;
 try { parsed = new URL(candidate); } catch { throw new Error('SITE_URL must be an absolute HTTPS origin'); }
 if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
@@ -34,7 +33,7 @@ function rewrite(directory) {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) { rewrite(file); continue; }
     if (!/\.(?:html|xml|txt|md|webmanifest)$/.test(file)) continue;
-    let source = fs.readFileSync(file, 'utf8').replaceAll(sourceOrigin, origin);
+    let source = fs.readFileSync(file, 'utf8').replace(legacyOrigins, () => origin);
     if (file.endsWith('.html')) {
       if (preview) {
         source = source.replace(/<meta name="robots" content="[^"]*">/,

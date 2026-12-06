@@ -58,6 +58,39 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "didgar-research-site1\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.dr-didgar.ir/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dr17\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.dr-didgar.ir/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dr-didgar\\.ir"
+        }
+      ],
+      "destination": "https://www.dr-didgar.ir/:path*",
+      "permanent": true
+    },
+    {
       "source": "/fa",
       "destination": "/",
       "permanent": true
